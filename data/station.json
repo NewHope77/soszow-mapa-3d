@@ -1,0 +1,1476 @@
+{
+  "id": "soszow",
+  "name": "Soszów",
+  "title": "Soszów — mapa 3D tras",
+  "desc": "Interaktywna mapa 3D stacji narciarskiej Wisła Soszów Ski & Bike Arena w Wiśle-Jaworniku z prawdziwą rzeźbą terenu, lasem, wyciągami i usługami. Dotykasz trasy, wyciągu, kasy lub parkingu, widzisz stan dnia, pogodę, ceny karnetów i drogę z parkingu na trasę (także dwoma wyciągami), zjeżdżasz z wysokości oczu, przełączasz dzień, wieczór i noc. Inaczej: mapa tras 3D, plan stoku, 3D piste map.",
+  "home": {
+    "tgt": [
+      10,
+      -120
+    ],
+    "tgtP": [
+      0,
+      60
+    ],
+    "dir": [
+      0.29,
+      0.55,
+      -0.79
+    ],
+    "dist": [
+      1650,
+      2400
+    ]
+  },
+  "links": {
+    "skipass": "https://soszow.e-skipass.pl/",
+    "cams": "https://wislaskiarena.pl/web-camera/",
+    "site": "https://wislaskiarena.pl/"
+  },
+  "svc": [
+    "kasa",
+    "rent",
+    "bistro",
+    "wc",
+    "aid",
+    "pg",
+    "pd",
+    "pn",
+    "nova",
+    "karczma",
+    "schronisko",
+    "lepiarzowka",
+    "podjaworem",
+    "baru",
+    "hotel",
+    "chatka",
+    "chatka2",
+    "cam1"
+  ],
+  "poiHash": {
+    "pg": "parking",
+    "pd": "parking-gorny",
+    "pn": "parking-dolny",
+    "rent": "wypozyczalnia",
+    "bistro": "bar",
+    "wc": "toaleta",
+    "aid": "ratownik",
+    "hotel": "noclegi",
+    "chatka": "chatka-1",
+    "chatka2": "chatka-2",
+    "nova": "nauka-jazdy",
+    "karczma": "karczma",
+    "schronisko": "schronisko",
+    "lepiarzowka": "lepiarzowka",
+    "podjaworem": "pod-jaworem",
+    "baru": "bar-u-moni",
+    "cam1": "kamera"
+  },
+  "liftKind": {
+    "H1": {
+      "pl": "Orczyk dwuosobowy",
+      "ua": "Бугель на двох",
+      "en": "T-bar (2 people)"
+    },
+    "H3": {
+      "pl": "Wyciąg linowy",
+      "ua": "Мотузковий підйомник",
+      "en": "Rope tow"
+    }
+  },
+  "diffName": {
+    "5": {
+      "pl": "czerwono-niebieska",
+      "ua": "червоно-синя",
+      "en": "red–blue"
+    }
+  },
+  "endName": {
+    "1": {
+      "pl": "meta przy dolnej stacji kolei H0",
+      "ua": "фініш біля нижньої станції H0",
+      "en": "finish at the H0 base station"
+    },
+    "2": {
+      "pl": "meta przy dolnej stacji kolei H0",
+      "ua": "фініш біля нижньої станції H0",
+      "en": "finish at the H0 base station"
+    },
+    "3": {
+      "pl": "meta przy dolnej stacji kolei H0",
+      "ua": "фініш біля нижньої станції H0",
+      "en": "finish at the H0 base station"
+    },
+    "5": {
+      "pl": "meta przy dolnej stacji kolei H0",
+      "ua": "фініш біля нижньої станції H0",
+      "en": "finish at the H0 base station"
+    },
+    "4": {
+      "pl": "meta na trasie 2",
+      "ua": "фініш на трасі 2",
+      "en": "finish on piste 2"
+    },
+    "6": {
+      "pl": "meta przy górnej stacji H0",
+      "ua": "фініш біля верхньої станції H0",
+      "en": "finish at the H0 top station"
+    }
+  },
+  "pisteName": {
+    "n": {
+      "pl": "NartuSOWA Polanka",
+      "ua": "Дитяча поляна «NartuSOWA»",
+      "en": "“NartuSOWA” beginners’ meadow"
+    }
+  },
+  "i18n": {
+    "pl": {
+      "sub": "Wisła-Jawornik · Beskid Śląski",
+      "where": "Soszów · Wisła",
+      "nightL": "Wieczorem świecą trasy 1, 2 i 5 · jazda 17:00–21:00, w wybrane piątki do 23:00",
+      "stNote": "Godziny, trasy i wyciągi: strona stacji wislaskiarena.pl, czytana przy każdym otwarciu mapy. Pogoda: prognoza MET Norway dla wysokości stacji (model, nie pomiar na stoku), na dziś do końca dnia.",
+      "priceT": "Karnety · sezon 2026/27",
+      "prices": [
+        [
+          "6 godzin",
+          140,
+          120
+        ],
+        [
+          "3 dowolne dni × 6 h",
+          360,
+          315
+        ],
+        [
+          "5 dowolnych dni × 6 h",
+          590,
+          515
+        ],
+        [
+          "Wiślański Skipass, 1 dzień",
+          175,
+          150
+        ],
+        [
+          "Wiślański Skipass, 3 dni",
+          450,
+          380
+        ],
+        [
+          "2 godziny · 2025/26",
+          105,
+          90
+        ],
+        [
+          "Poranny 8:00–10:30 · 2025/26",
+          105,
+          90
+        ],
+        [
+          "4 godziny · 2025/26",
+          115,
+          100
+        ],
+        [
+          "Wieczorny 17–21 · 2025/26",
+          110,
+          95
+        ],
+        [
+          "Nocny, wybrane piątki 17–23 · 2025/26",
+          120,
+          105
+        ],
+        [
+          "1 wjazd koleją H0 · 2025/26",
+          20,
+          0
+        ],
+        [
+          "Turystyczny, wjazd i zjazd · 2025/26",
+          45,
+          40
+        ]
+      ],
+      "priceNote": "Ceny bez dopisku: sklep stacji, sezon 2026/27; przez internet 5% taniej, ulgowy do 12 lat i od 65 lat. Ceny z dopiskiem 2025/26: cennik na stronie stacji, nowego jeszcze nie ma. Karnet czasowy biegnie także w przerwie na ratrakowanie.",
+      "src": "Rzeźba terenu, las i wysokości budynków: GUGiK, numeryczny model terenu i pokrycia terenu (siatka 1 m); po czeskiej stronie granicy AWS Terrain Tiles. Przebieg i szerokość tras, podpory kolei i wyciągów, parkingi i domy: ortofotomapa GUGiK z lipca 2025 i ewidencja gruntów. Drogi i część budynków: © OpenStreetMap contributors (ODbL). Długości tras i wyciągów, godziny, stan tras i kamery: strona stacji wislaskiarena.pl; ceny: soszow.e-skipass.pl, wislanskiskipass.pl i cennik stacji; przewyższenia i przepustowość: mapa tras stacji. Wypożyczalnia i szkoła: nartus.pl. Pogoda: MET Norway, licencja CC BY 4.0. Wygląd budynków: zdjęcia stacji i gości. Wejście do toalet, punkt ratownika i miejsce wypożyczalni do potwierdzenia przez stację. Wersja demonstracyjna.",
+      "poi": {
+        "kasa": {
+          "n": "Kasy biletowe",
+          "k": "Bilety i karnety",
+          "w": "Okienka w kamiennej ścianie pod tarasem, obok dolnej stacji kolei H0",
+          "rows": [
+            [
+              "Jazda",
+              "8:00–21:00"
+            ],
+            [
+              "Przerwa na ratrakowanie",
+              "15:30–17:00"
+            ],
+            [
+              "Karnet przez internet",
+              "5% taniej"
+            ],
+            [
+              "Nowa karta",
+              "20 zł"
+            ],
+            [
+              "Biuro",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "rent": {
+          "n": "Wypożyczalnia NARTUS",
+          "k": "Narty · serwis · sklep",
+          "w": "Budynek dolnej stacji, poziom drogi i parkingu, pod kasami",
+          "rows": [
+            [
+              "Godziny",
+              "8:00–22:00"
+            ],
+            [
+              "Wypożyczalnia",
+              "+48 509 969 519",
+              "+48509969519"
+            ],
+            [
+              "Szkoła narciarska",
+              "+48 508 070 677",
+              "+48508070677"
+            ],
+            [
+              "Lekcja 1 h, 1 osoba",
+              "130 zł"
+            ],
+            [
+              "Lekcja 1 h, 2 osoby",
+              "80 zł za osobę"
+            ]
+          ]
+        },
+        "bistro": {
+          "n": "Bar i kawiarnia",
+          "k": "Dolna stacja · taras",
+          "w": "Budynek główny; taras nad kasami, z widokiem na trasę 1",
+          "rows": []
+        },
+        "wc": {
+          "n": "Toalety",
+          "k": "WC przy dolnej stacji",
+          "w": "W budynku głównym. Wejście do potwierdzenia przez stację",
+          "rows": [
+            [
+              "Na górze",
+              "w Schronisku Soszów"
+            ]
+          ]
+        },
+        "aid": {
+          "n": "Ratownik dyżurny",
+          "k": "Pierwsza pomoc na stoku",
+          "w": "Tablica z dyżurem ratownika wisi przy kasach",
+          "rows": [
+            [
+              "Punkt ratownika",
+              "do potwierdzenia"
+            ],
+            [
+              "GOPR",
+              "985 · 601 100 300",
+              "601100300"
+            ],
+            [
+              "Numer alarmowy",
+              "112",
+              "112"
+            ]
+          ]
+        },
+        "pg": {
+          "n": "Parking przy stacji",
+          "k": "Parking · bezpłatny",
+          "w": "Plac i pas wzdłuż drogi pod promenadą; do kas schodami w górę",
+          "rows": [
+            [
+              "Adres",
+              "ul. Cieślarów 30, Wisła"
+            ],
+            [
+              "Miejsca",
+              "ok. 600 przy stacji"
+            ]
+          ]
+        },
+        "pd": {
+          "n": "Parking górny",
+          "k": "Parking",
+          "w": "Utwardzony plac przy ul. Cieślarów, powyżej dolnej stacji",
+          "rows": [
+            [
+              "Dla narciarzy",
+              "do potwierdzenia"
+            ]
+          ]
+        },
+        "pn": {
+          "n": "Parking przy drodze",
+          "k": "Parking",
+          "w": "Zatoka po lewej stronie drogi dojazdowej, tuż przed dolną stacją",
+          "rows": [
+            [
+              "Dla narciarzy",
+              "do potwierdzenia"
+            ],
+            [
+              "Jest też",
+              "bezpłatny parking niżej: zjazd w lewo z drogi z betonowych kostek"
+            ],
+            [
+              "Ski-bus z niego",
+              "w weekendy, wg komunikatów stacji"
+            ]
+          ]
+        },
+        "hotel": {
+          "n": "Noclegi w budynku głównym",
+          "k": "Pokoje · bar · kawiarnia",
+          "w": "Biały budynek z napisem SOSZÓW; kolej H0 rusza spod jego narożnika",
+          "rows": [
+            [
+              "Narciarnia",
+              "szafki dla gości"
+            ],
+            [
+              "Rezerwacja",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "chatka": {
+          "n": "Chatka Góralska I",
+          "k": "Domek do 7 osób",
+          "w": "Drewniany domek obok budynku głównego",
+          "rows": [
+            [
+              "Rezerwacja",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "chatka2": {
+          "n": "Chatka Góralska II",
+          "k": "Domek do 8 osób",
+          "w": "Drewniany domek na końcu promenady, tuż przy trasie",
+          "rows": [
+            [
+              "Rezerwacja",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "nova": {
+          "n": "NartuSOWA Polanka",
+          "k": "Nauka jazdy · wyciąg H3",
+          "w": "Łączka szkoły NARTUS przy górnej stacji kolei H0",
+          "rows": [
+            [
+              "Dzieci",
+              "+48 508 070 676",
+              "+48508070676"
+            ],
+            [
+              "Szkoła",
+              "+48 508 070 677",
+              "+48508070677"
+            ],
+            [
+              "Dzieci 3–6 lat, 1 h",
+              "140 zł"
+            ]
+          ]
+        },
+        "karczma": {
+          "n": "Karczma Na Polanie",
+          "k": "Gastronomia",
+          "w": "Drewniane domy obok górnej stacji kolei H0",
+          "rows": [
+            [
+              "Adres",
+              "ul. Soszowska 10a"
+            ],
+            [
+              "Telefon",
+              "+48 510 528 084",
+              "+48510528084"
+            ]
+          ]
+        },
+        "schronisko": {
+          "n": "Schronisko Soszów",
+          "k": "Jedzenie · noclegi · toalety",
+          "w": "Przy wyciągu H1, ok. 790 m n.p.m.",
+          "rows": [
+            [
+              "Bufet",
+              "8:00–22:00"
+            ],
+            [
+              "Dania obiadowe",
+              "11:00–18:00"
+            ],
+            [
+              "Adres",
+              "ul. Soszowska 10"
+            ],
+            [
+              "Telefon",
+              "+48 33 855 85 16",
+              "+48338558516"
+            ]
+          ]
+        },
+        "lepiarzowka": {
+          "n": "Zagroda Lepiarzówka",
+          "k": "Restauracja · noclegi",
+          "w": "Przy wyciągach H1 i H4, pod szczytem",
+          "rows": [
+            [
+              "Adres",
+              "ul. Soszowska 12"
+            ],
+            [
+              "Telefon",
+              "+48 517 021 575",
+              "+48517021575"
+            ]
+          ]
+        },
+        "podjaworem": {
+          "n": "Agroturystyka „Pod Jaworem”",
+          "k": "Noclegi · posiłki dla gości",
+          "w": "Przy trasie 3",
+          "rows": [
+            [
+              "Adres",
+              "ul. Soszowska 14"
+            ],
+            [
+              "Telefon",
+              "+48 503 079 447",
+              "+48503079447"
+            ]
+          ]
+        },
+        "baru": {
+          "n": "Bar u Moni",
+          "k": "Gastronomia",
+          "w": "Przy trasach 1 i 5",
+          "rows": [
+            [
+              "Adres",
+              "ul. Cieślarów 28"
+            ],
+            [
+              "Telefon",
+              "+48 797 440 413",
+              "+48797440413"
+            ]
+          ]
+        },
+        "cam1": {
+          "n": "Kamery na żywo",
+          "k": "4 kamery stacji",
+          "w": "Obrotowa, górna panorama, górna stacja kolei i dolna stacja",
+          "rows": []
+        }
+      },
+      "news": "Komunikat stacji",
+      "unsure": "Nie udało się sprawdzić dzisiejszych godzin. To zwykłe godziny stacji w sezonie: przed wyjazdem zadzwoń albo zajrzyj na jej stronę."
+    },
+    "ua": {
+      "sub": "Вісла-Яворник · Сілезькі Бескиди",
+      "where": "Сошув · Вісла",
+      "nightL": "Увечері світяться траси 1, 2 і 5 · катання 17:00–21:00, в окремі п’ятниці до 23:00",
+      "stNote": "Години, траси й підйомники: сайт станції wislaskiarena.pl, карта читає його при кожному відкритті. Погода: прогноз MET Norway для висоти станції (модель, не вимірювання на схилі), на сьогодні до кінця дня.",
+      "priceT": "Абонементи · сезон 2026/27",
+      "prices": [
+        [
+          "6 годин",
+          140,
+          120
+        ],
+        [
+          "3 будь-які дні × 6 год",
+          360,
+          315
+        ],
+        [
+          "5 будь-яких днів × 6 год",
+          590,
+          515
+        ],
+        [
+          "Wiślański Skipass, 1 день",
+          175,
+          150
+        ],
+        [
+          "Wiślański Skipass, 3 дні",
+          450,
+          380
+        ],
+        [
+          "2 години · 2025/26",
+          105,
+          90
+        ],
+        [
+          "Ранковий 8:00–10:30 · 2025/26",
+          105,
+          90
+        ],
+        [
+          "4 години · 2025/26",
+          115,
+          100
+        ],
+        [
+          "Вечірній 17–21 · 2025/26",
+          110,
+          95
+        ],
+        [
+          "Нічний, окремі п’ятниці 17–23 · 2025/26",
+          120,
+          105
+        ],
+        [
+          "1 підйом канаткою H0 · 2025/26",
+          20,
+          0
+        ],
+        [
+          "Туристичний, туди й назад · 2025/26",
+          45,
+          40
+        ]
+      ],
+      "priceNote": "Ціни без позначки: магазин станції, сезон 2026/27; онлайн на 5% дешевше, пільговий — до 12 років і від 65. Ціни з позначкою 2025/26: прайс на сайті станції, нового ще немає. Годинний абонемент діє без зупинки й під час перерви на ратрак.",
+      "src": "Рельєф, ліс і висоти будівель: GUGiK, цифрова модель рельєфу й поверхні (сітка 1 м); з чеського боку кордону AWS Terrain Tiles. Лінії й ширина трас, опори канатки й підйомників, паркінги та будинки: ортофото GUGiK, липень 2025, і кадастр. Дороги й частина будівель: © OpenStreetMap contributors (ODbL). Довжини трас і підйомників, години, стан трас і камери: сайт станції wislaskiarena.pl; ціни: soszow.e-skipass.pl, wislanskiskipass.pl і прайс станції; перепади й пропускна здатність: карта трас станції. Прокат і школа: nartus.pl. Погода: MET Norway, ліцензія CC BY 4.0. Вигляд будівель: фото станції та гостей. Вхід до туалетів, пункт рятувальника й місце прокату має підтвердити станція. Демонстраційна версія.",
+      "poi": {
+        "kasa": {
+          "n": "Каси",
+          "k": "Квитки й абонементи",
+          "w": "Віконця в кам’яній стіні під терасою, біля нижньої станції H0",
+          "rows": [
+            [
+              "Катання",
+              "8:00–21:00"
+            ],
+            [
+              "Перерва на ратрак",
+              "15:30–17:00"
+            ],
+            [
+              "Абонемент онлайн",
+              "на 5% дешевше"
+            ],
+            [
+              "Нова картка",
+              "20 zł"
+            ],
+            [
+              "Офіс",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "rent": {
+          "n": "Прокат NARTUS",
+          "k": "Лижі · сервіс · магазин",
+          "w": "Будівля нижньої станції, рівень дороги й паркінгу, під касами",
+          "rows": [
+            [
+              "Години",
+              "8:00–22:00"
+            ],
+            [
+              "Прокат",
+              "+48 509 969 519",
+              "+48509969519"
+            ],
+            [
+              "Лижна школа",
+              "+48 508 070 677",
+              "+48508070677"
+            ],
+            [
+              "Урок 1 год, 1 особа",
+              "130 zł"
+            ],
+            [
+              "Урок 1 год, 2 особи",
+              "80 zł з особи"
+            ]
+          ]
+        },
+        "bistro": {
+          "n": "Бар і кав’ярня",
+          "k": "Нижня станція · тераса",
+          "w": "Головна будівля; тераса над касами з видом на трасу 1",
+          "rows": []
+        },
+        "wc": {
+          "n": "Туалети",
+          "k": "WC біля нижньої станції",
+          "w": "У головній будівлі. Вхід має підтвердити станція",
+          "rows": [
+            [
+              "Нагорі",
+              "у притулку Soszów"
+            ]
+          ]
+        },
+        "aid": {
+          "n": "Черговий рятувальник",
+          "k": "Перша допомога на схилі",
+          "w": "Дошка чергування рятувальника висить біля кас",
+          "rows": [
+            [
+              "Пункт рятувальника",
+              "чекає підтвердження"
+            ],
+            [
+              "GOPR",
+              "985 · 601 100 300",
+              "601100300"
+            ],
+            [
+              "Екстрений номер",
+              "112",
+              "112"
+            ]
+          ]
+        },
+        "pg": {
+          "n": "Паркінг біля станції",
+          "k": "Паркінг · безкоштовний",
+          "w": "Майданчик і смуга вздовж дороги під променадом; до кас — сходами вгору",
+          "rows": [
+            [
+              "Адреса",
+              "ul. Cieślarów 30, Wisła"
+            ],
+            [
+              "Місця",
+              "близько 600 біля станції"
+            ]
+          ]
+        },
+        "pd": {
+          "n": "Верхній паркінг",
+          "k": "Паркінг",
+          "w": "Твердий майданчик на вул. Cieślarów, вище нижньої станції",
+          "rows": [
+            [
+              "Для лижників",
+              "чекає підтвердження"
+            ]
+          ]
+        },
+        "pn": {
+          "n": "Паркінг біля дороги",
+          "k": "Паркінг",
+          "w": "Кишеня ліворуч від під’їзної дороги, перед самою нижньою станцією",
+          "rows": [
+            [
+              "Для лижників",
+              "чекає підтвердження"
+            ],
+            [
+              "Є ще",
+              "безкоштовний паркінг нижче: з’їзд ліворуч із дороги з бетонних плит"
+            ],
+            [
+              "Скі-бас звідти",
+              "у вихідні, за оголошеннями станції"
+            ]
+          ]
+        },
+        "hotel": {
+          "n": "Ночівля в головній будівлі",
+          "k": "Кімнати · бар · кав’ярня",
+          "w": "Біла будівля з написом SOSZÓW; канатка H0 рушає з-під її кута",
+          "rows": [
+            [
+              "Лижна кімната",
+              "шафки для гостей"
+            ],
+            [
+              "Бронювання",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "chatka": {
+          "n": "Chatka Góralska I",
+          "k": "Будиночок до 7 осіб",
+          "w": "Дерев’яний будиночок біля головної будівлі",
+          "rows": [
+            [
+              "Бронювання",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "chatka2": {
+          "n": "Chatka Góralska II",
+          "k": "Будиночок до 8 осіб",
+          "w": "Дерев’яний будиночок у кінці променаду, просто біля траси",
+          "rows": [
+            [
+              "Бронювання",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "nova": {
+          "n": "Дитяча поляна «NartuSOWA»",
+          "k": "Навчання · підйомник H3",
+          "w": "Поляна школи NARTUS біля верхньої станції H0",
+          "rows": [
+            [
+              "Діти",
+              "+48 508 070 676",
+              "+48508070676"
+            ],
+            [
+              "Школа",
+              "+48 508 070 677",
+              "+48508070677"
+            ],
+            [
+              "Діти 3–6 років, 1 год",
+              "140 zł"
+            ]
+          ]
+        },
+        "karczma": {
+          "n": "Корчма Na Polanie",
+          "k": "Їжа",
+          "w": "Дерев’яні будинки біля верхньої станції H0",
+          "rows": [
+            [
+              "Адреса",
+              "ul. Soszowska 10a"
+            ],
+            [
+              "Телефон",
+              "+48 510 528 084",
+              "+48510528084"
+            ]
+          ]
+        },
+        "schronisko": {
+          "n": "Гірський притулок Soszów",
+          "k": "Їжа · ночівля · туалети",
+          "w": "Біля підйомника H1, близько 790 м н.р.м.",
+          "rows": [
+            [
+              "Буфет",
+              "8:00–22:00"
+            ],
+            [
+              "Гарячі страви",
+              "11:00–18:00"
+            ],
+            [
+              "Адреса",
+              "ul. Soszowska 10"
+            ],
+            [
+              "Телефон",
+              "+48 33 855 85 16",
+              "+48338558516"
+            ]
+          ]
+        },
+        "lepiarzowka": {
+          "n": "Zagroda Lepiarzówka",
+          "k": "Ресторан · ночівля",
+          "w": "Біля підйомників H1 і H4, під вершиною",
+          "rows": [
+            [
+              "Адреса",
+              "ul. Soszowska 12"
+            ],
+            [
+              "Телефон",
+              "+48 517 021 575",
+              "+48517021575"
+            ]
+          ]
+        },
+        "podjaworem": {
+          "n": "Агросадиба «Pod Jaworem»",
+          "k": "Ночівля · їжа для гостей",
+          "w": "Біля траси 3",
+          "rows": [
+            [
+              "Адреса",
+              "ul. Soszowska 14"
+            ],
+            [
+              "Телефон",
+              "+48 503 079 447",
+              "+48503079447"
+            ]
+          ]
+        },
+        "baru": {
+          "n": "Бар u Moni",
+          "k": "Їжа",
+          "w": "Біля трас 1 і 5",
+          "rows": [
+            [
+              "Адреса",
+              "ul. Cieślarów 28"
+            ],
+            [
+              "Телефон",
+              "+48 797 440 413",
+              "+48797440413"
+            ]
+          ]
+        },
+        "cam1": {
+          "n": "Камери наживо",
+          "k": "4 камери станції",
+          "w": "Поворотна, верхня панорама, верхня й нижня станції",
+          "rows": []
+        }
+      },
+      "news": "Оголошення станції",
+      "unsure": "Не вдалося перевірити сьогоднішні години. Це звичайні години станції в сезон: перед виїздом зателефонуйте або гляньте на її сайт."
+    },
+    "en": {
+      "sub": "Wisła-Jawornik · Silesian Beskids",
+      "where": "Soszów · Wisła",
+      "nightL": "Pistes 1, 2 and 5 are floodlit · skiing 17:00–21:00, some Fridays until 23:00",
+      "stNote": "Hours, pistes and lifts: the station’s site wislaskiarena.pl, read each time the map opens. Weather: MET Norway forecast for the station’s altitude (a model, not a measurement on the slope), for the rest of today.",
+      "priceT": "Passes · season 2026/27",
+      "prices": [
+        [
+          "6 hours",
+          140,
+          120
+        ],
+        [
+          "Any 3 days × 6 h",
+          360,
+          315
+        ],
+        [
+          "Any 5 days × 6 h",
+          590,
+          515
+        ],
+        [
+          "Wiślański Skipass, 1 day",
+          175,
+          150
+        ],
+        [
+          "Wiślański Skipass, 3 days",
+          450,
+          380
+        ],
+        [
+          "2 hours · 2025/26",
+          105,
+          90
+        ],
+        [
+          "Morning 8:00–10:30 · 2025/26",
+          105,
+          90
+        ],
+        [
+          "4 hours · 2025/26",
+          115,
+          100
+        ],
+        [
+          "Evening 17–21 · 2025/26",
+          110,
+          95
+        ],
+        [
+          "Night, some Fridays 17–23 · 2025/26",
+          120,
+          105
+        ],
+        [
+          "1 ride on H0 · 2025/26",
+          20,
+          0
+        ],
+        [
+          "Walkers, up and down · 2025/26",
+          45,
+          40
+        ]
+      ],
+      "priceNote": "Prices without a note: the station’s shop, season 2026/27; 5% cheaper online, reduced up to 12 and from 65 years. Prices marked 2025/26: the list on the station’s site, a new one is not out yet. A timed pass keeps running during the grooming break.",
+      "src": "Terrain, woods and building heights: GUGiK terrain and surface models (1 m grid); AWS Terrain Tiles on the Czech side. Piste lines and widths, lift masts, car parks and houses: GUGiK orthophoto of July 2025 and the cadastre. Roads and some buildings: © OpenStreetMap contributors (ODbL). Piste and lift lengths, hours, status and cameras: the station’s site wislaskiarena.pl; prices: soszow.e-skipass.pl, wislanskiskipass.pl and the station’s price list; rise and capacity: the station’s piste map. Rental and school: nartus.pl. Weather: MET Norway, CC BY 4.0. Look of the buildings: photos by the station and guests. Toilet entrance, rescue point and rental to be confirmed by the station. Demo version.",
+      "poi": {
+        "kasa": {
+          "n": "Ticket office",
+          "k": "Tickets and passes",
+          "w": "Windows in the stone wall under the terrace, next to the H0 base station",
+          "rows": [
+            [
+              "Skiing",
+              "8:00–21:00"
+            ],
+            [
+              "Grooming break",
+              "15:30–17:00"
+            ],
+            [
+              "Pass bought online",
+              "5% cheaper"
+            ],
+            [
+              "New card",
+              "20 zł"
+            ],
+            [
+              "Office",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "rent": {
+          "n": "NARTUS rental",
+          "k": "Skis · service · shop",
+          "w": "Base-station building, at road level below the ticket office",
+          "rows": [
+            [
+              "Hours",
+              "8:00–22:00"
+            ],
+            [
+              "Rental",
+              "+48 509 969 519",
+              "+48509969519"
+            ],
+            [
+              "Ski school",
+              "+48 508 070 677",
+              "+48508070677"
+            ],
+            [
+              "1 h lesson, 1 person",
+              "130 zł"
+            ],
+            [
+              "1 h lesson, 2 people",
+              "80 zł each"
+            ]
+          ]
+        },
+        "bistro": {
+          "n": "Bar and café",
+          "k": "Base station · terrace",
+          "w": "Main building; terrace above the ticket office, facing piste 1",
+          "rows": []
+        },
+        "wc": {
+          "n": "Toilets",
+          "k": "WC at the base station",
+          "w": "In the main building. Entrance to be confirmed by the station",
+          "rows": [
+            [
+              "At the top",
+              "at the Soszów mountain hostel"
+            ]
+          ]
+        },
+        "aid": {
+          "n": "Rescuer on duty",
+          "k": "First aid on the slope",
+          "w": "The duty board hangs by the ticket office",
+          "rows": [
+            [
+              "Rescue point",
+              "to be confirmed"
+            ],
+            [
+              "Mountain rescue (GOPR)",
+              "985 · 601 100 300",
+              "601100300"
+            ],
+            [
+              "Emergency number",
+              "112",
+              "112"
+            ]
+          ]
+        },
+        "pg": {
+          "n": "Car park at the base",
+          "k": "Car park · free",
+          "w": "The yard and the strip along the road below the promenade; stairs up to the ticket office",
+          "rows": [
+            [
+              "Address",
+              "ul. Cieślarów 30, Wisła"
+            ],
+            [
+              "Spaces",
+              "about 600 at the station"
+            ]
+          ]
+        },
+        "pd": {
+          "n": "Upper car park",
+          "k": "Car park",
+          "w": "Surfaced lot on Cieślarów street, above the base station",
+          "rows": [
+            [
+              "For skiers",
+              "to be confirmed"
+            ]
+          ]
+        },
+        "pn": {
+          "n": "Roadside car park",
+          "k": "Car park",
+          "w": "Bay on the left of the access road, just before the base station",
+          "rows": [
+            [
+              "For skiers",
+              "to be confirmed"
+            ],
+            [
+              "There is also",
+              "a free car park lower down: turn left off the concrete-block road"
+            ],
+            [
+              "Ski bus from there",
+              "at weekends, see the station’s notices"
+            ]
+          ]
+        },
+        "hotel": {
+          "n": "Rooms in the main building",
+          "k": "Rooms · bar · café",
+          "w": "The white building marked SOSZÓW; chairlift H0 starts under its corner",
+          "rows": [
+            [
+              "Ski room",
+              "lockers for guests"
+            ],
+            [
+              "Booking",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "chatka": {
+          "n": "Chatka Góralska I",
+          "k": "Cabin for up to 7",
+          "w": "Timber cabin next to the main building",
+          "rows": [
+            [
+              "Booking",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "chatka2": {
+          "n": "Chatka Góralska II",
+          "k": "Cabin for up to 8",
+          "w": "Timber cabin at the end of the promenade, right by the piste",
+          "rows": [
+            [
+              "Booking",
+              "+48 33 474 23 95",
+              "+48334742395"
+            ]
+          ]
+        },
+        "nova": {
+          "n": "“NartuSOWA” beginners’ meadow",
+          "k": "Lessons · lift H3",
+          "w": "The NARTUS school’s meadow by the H0 top station",
+          "rows": [
+            [
+              "Children",
+              "+48 508 070 676",
+              "+48508070676"
+            ],
+            [
+              "School",
+              "+48 508 070 677",
+              "+48508070677"
+            ],
+            [
+              "Ages 3–6, 1 h",
+              "140 zł"
+            ]
+          ]
+        },
+        "karczma": {
+          "n": "Karczma Na Polanie inn",
+          "k": "Food",
+          "w": "Log houses next to the H0 top station",
+          "rows": [
+            [
+              "Address",
+              "ul. Soszowska 10a"
+            ],
+            [
+              "Phone",
+              "+48 510 528 084",
+              "+48510528084"
+            ]
+          ]
+        },
+        "schronisko": {
+          "n": "Soszów mountain hostel",
+          "k": "Food · beds · toilets",
+          "w": "By lift H1, about 790 m a.s.l.",
+          "rows": [
+            [
+              "Buffet",
+              "8:00–22:00"
+            ],
+            [
+              "Hot meals",
+              "11:00–18:00"
+            ],
+            [
+              "Address",
+              "ul. Soszowska 10"
+            ],
+            [
+              "Phone",
+              "+48 33 855 85 16",
+              "+48338558516"
+            ]
+          ]
+        },
+        "lepiarzowka": {
+          "n": "Zagroda Lepiarzówka",
+          "k": "Restaurant · rooms",
+          "w": "By lifts H1 and H4, below the summit",
+          "rows": [
+            [
+              "Address",
+              "ul. Soszowska 12"
+            ],
+            [
+              "Phone",
+              "+48 517 021 575",
+              "+48517021575"
+            ]
+          ]
+        },
+        "podjaworem": {
+          "n": "“Pod Jaworem” guesthouse",
+          "k": "Rooms · meals for guests",
+          "w": "By piste 3",
+          "rows": [
+            [
+              "Address",
+              "ul. Soszowska 14"
+            ],
+            [
+              "Phone",
+              "+48 503 079 447",
+              "+48503079447"
+            ]
+          ]
+        },
+        "baru": {
+          "n": "Bar u Moni",
+          "k": "Food",
+          "w": "By pistes 1 and 5",
+          "rows": [
+            [
+              "Address",
+              "ul. Cieślarów 28"
+            ],
+            [
+              "Phone",
+              "+48 797 440 413",
+              "+48797440413"
+            ]
+          ]
+        },
+        "cam1": {
+          "n": "Live cameras",
+          "k": "4 station cameras",
+          "w": "Rotating, top panorama, top station and base station",
+          "rows": []
+        }
+      },
+      "news": "Station notice",
+      "unsure": "Today’s hours could not be checked. These are the station’s usual hours in season: call or see its site before you go."
+    }
+  },
+  "live": {
+    "id": "soszow",
+    "home": "https://wislaskiarena.pl/",
+    "page": "https://wislaskiarena.pl/wp-json/wp/v2/pages/1513?_fields=content",
+    "posts": "https://wislaskiarena.pl/wp-json/wp/v2/posts?per_page=12&_fields=date,link,title,content",
+    "usual": "8:00–21:00",
+    "groom": [
+      "15:30",
+      "17:00"
+    ],
+    "wx": {
+      "base": [
+        49.6446,
+        18.8177,
+        601
+      ],
+      "top": [
+        49.6403,
+        18.8135,
+        784
+      ]
+    },
+    "tel": "+48 33 474 23 95"
+  },
+  "spread": true,
+  "walk": {
+    "pg": [
+      [
+        183,
+        -556
+      ],
+      [
+        174,
+        -567.5
+      ],
+      [
+        171.4,
+        -573.4
+      ],
+      [
+        166.2,
+        -564.2
+      ],
+      [
+        160,
+        -563.6
+      ],
+      [
+        155.6,
+        -567.4
+      ],
+      [
+        154,
+        -571.6
+      ],
+      [
+        148,
+        -563.5
+      ],
+      [
+        141,
+        -568.2
+      ],
+      [
+        135.6,
+        -573
+      ],
+      [
+        132.2,
+        -578.5
+      ],
+      [
+        131.5,
+        -584
+      ],
+      [
+        132.8,
+        -589.5
+      ],
+      [
+        135.6,
+        -594.5
+      ]
+    ],
+    "pd": [
+      [
+        246,
+        -236
+      ],
+      [
+        247,
+        -262
+      ],
+      [
+        244,
+        -305
+      ],
+      [
+        237,
+        -353
+      ],
+      [
+        233,
+        -393
+      ],
+      [
+        227,
+        -425
+      ],
+      [
+        230,
+        -455
+      ],
+      [
+        226,
+        -474
+      ],
+      [
+        213,
+        -499
+      ],
+      [
+        201,
+        -515
+      ],
+      [
+        192,
+        -531
+      ],
+      [
+        181,
+        -547
+      ],
+      [
+        174,
+        -567.5
+      ],
+      [
+        171.4,
+        -573.4
+      ],
+      [
+        166.2,
+        -564.2
+      ],
+      [
+        160,
+        -563.6
+      ],
+      [
+        155.6,
+        -567.4
+      ],
+      [
+        154,
+        -571.6
+      ],
+      [
+        148,
+        -563.5
+      ],
+      [
+        141,
+        -568.2
+      ],
+      [
+        135.6,
+        -573
+      ],
+      [
+        132.2,
+        -578.5
+      ],
+      [
+        131.5,
+        -584
+      ],
+      [
+        132.8,
+        -589.5
+      ],
+      [
+        135.6,
+        -594.5
+      ]
+    ],
+    "pn": [
+      [
+        184,
+        -676
+      ],
+      [
+        183.5,
+        -640
+      ],
+      [
+        188,
+        -600
+      ],
+      [
+        196,
+        -572
+      ],
+      [
+        204,
+        -548
+      ],
+      [
+        195,
+        -548
+      ],
+      [
+        176,
+        -566
+      ],
+      [
+        171.4,
+        -573.4
+      ],
+      [
+        166.2,
+        -564.2
+      ],
+      [
+        160,
+        -563.6
+      ],
+      [
+        155.6,
+        -567.4
+      ],
+      [
+        154,
+        -571.6
+      ]
+    ]
+  }
+}
