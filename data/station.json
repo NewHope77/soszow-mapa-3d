@@ -5,21 +5,26 @@
   "desc": "Interaktywna mapa 3D stacji narciarskiej Wisła Soszów Ski & Bike Arena w Wiśle-Jaworniku z prawdziwą rzeźbą terenu, lasem, wyciągami i usługami. Dotykasz trasy, wyciągu, kasy lub parkingu, widzisz stan dnia, pogodę, ceny karnetów i drogę z parkingu na trasę (także dwoma wyciągami), zjeżdżasz z wysokości oczu, przełączasz dzień, wieczór i noc. Inaczej: mapa tras 3D, plan stoku, 3D piste map.",
   "home": {
     "tgt": [
-      10,
-      -120
+      80,
+      -265
     ],
     "tgtP": [
-      0,
-      60
+      55,
+      -190
     ],
     "dir": [
-      0.29,
-      0.55,
-      -0.79
+      0.62,
+      0.56,
+      -0.62
+    ],
+    "dirP": [
+      0.4,
+      0.66,
+      -0.7
     ],
     "dist": [
-      1650,
-      2400
+      1500,
+      2000
     ]
   },
   "links": {
@@ -36,6 +41,7 @@
     "pg",
     "pd",
     "pn",
+    "pl",
     "nova",
     "karczma",
     "schronisko",
@@ -51,6 +57,7 @@
     "pg": "parking",
     "pd": "parking-gorny",
     "pn": "parking-dolny",
+    "pl": "parking-przy-drodze",
     "rent": "wypozyczalnia",
     "bistro": "bar",
     "wc": "toaleta",
@@ -79,10 +86,10 @@
     }
   },
   "diffName": {
-    "5": {
-      "pl": "czerwono-niebieska",
-      "ua": "червоно-синя",
-      "en": "red–blue"
+    "2": {
+      "pl": "niebieska, początek czerwony",
+      "ua": "синя, початок червоний",
+      "en": "blue, red at the start"
     }
   },
   "endName": {
@@ -96,6 +103,11 @@
       "ua": "фініш біля нижньої станції H0",
       "en": "finish at the H0 base station"
     },
+    "2a": {
+      "pl": "meta przy dolnej stacji kolei H0",
+      "ua": "фініш біля нижньої станції H0",
+      "en": "finish at the H0 base station"
+    },
     "3": {
       "pl": "meta przy dolnej stacji kolei H0",
       "ua": "фініш біля нижньої станції H0",
@@ -105,6 +117,11 @@
       "pl": "meta przy dolnej stacji kolei H0",
       "ua": "фініш біля нижньої станції H0",
       "en": "finish at the H0 base station"
+    },
+    "h4": {
+      "pl": "meta przy wyciągu H4",
+      "ua": "фініш біля підйомника H4",
+      "en": "finish at lift H4"
     },
     "4": {
       "pl": "meta na trasie 2",
@@ -122,6 +139,11 @@
       "pl": "NartuSOWA Polanka",
       "ua": "Дитяча поляна «NartuSOWA»",
       "en": "“NartuSOWA” beginners’ meadow"
+    },
+    "h4": {
+      "pl": "Trasa przy wyciągu H4",
+      "ua": "Траса біля підйомника H4",
+      "en": "Piste by lift H4"
     }
   },
   "i18n": {
@@ -318,12 +340,23 @@
           ]
         },
         "pn": {
-          "n": "Parking przy drodze",
+          "n": "Parking przy zbiorniku",
           "k": "Parking",
-          "w": "Zatoka po lewej stronie drogi dojazdowej, tuż przed dolną stacją",
+          "w": "Zatoka przy drodze dojazdowej, obok zbiornika, tuż przed dolną stacją",
           "rows": [
             [
-              "Dla narciarzy",
+              "Numer parkingu",
+              "roboczy, do potwierdzenia"
+            ]
+          ]
+        },
+        "pl": {
+          "n": "Parking przy drodze",
+          "k": "Parking",
+          "w": "Wzdłuż drogi dojazdowej, poniżej zbiornika",
+          "rows": [
+            [
+              "Miejsce i numer",
               "do potwierdzenia"
             ],
             [
@@ -400,7 +433,7 @@
         "karczma": {
           "n": "Karczma Na Polanie",
           "k": "Gastronomia",
-          "w": "Drewniane domy obok górnej stacji kolei H0",
+          "w": "Drewniane domy obok górnej stacji kolei H0, przy trasie 2A i wyciągu H3",
           "rows": [
             [
               "Adres",
@@ -455,7 +488,7 @@
         },
         "podjaworem": {
           "n": "Agroturystyka „Pod Jaworem”",
-          "k": "Noclegi · posiłki dla gości",
+          "k": "Noclegi",
           "w": "Przy trasie 3",
           "rows": [
             [
@@ -688,12 +721,23 @@
           ]
         },
         "pn": {
-          "n": "Паркінг біля дороги",
+          "n": "Паркінг біля водойми",
           "k": "Паркінг",
-          "w": "Кишеня ліворуч від під’їзної дороги, перед самою нижньою станцією",
+          "w": "Кишеня біля під’їзної дороги, поруч із водоймою, перед самою нижньою станцією",
           "rows": [
             [
-              "Для лижників",
+              "Номер паркінгу",
+              "робочий, чекає підтвердження"
+            ]
+          ]
+        },
+        "pl": {
+          "n": "Паркінг біля дороги",
+          "k": "Паркінг",
+          "w": "Уздовж під’їзної дороги, нижче водойми",
+          "rows": [
+            [
+              "Місце й номер",
               "чекає підтвердження"
             ],
             [
@@ -770,7 +814,7 @@
         "karczma": {
           "n": "Корчма Na Polanie",
           "k": "Їжа",
-          "w": "Дерев’яні будинки біля верхньої станції H0",
+          "w": "Дерев’яні будинки біля верхньої станції H0, біля траси 2A і підйомника H3",
           "rows": [
             [
               "Адреса",
@@ -825,7 +869,7 @@
         },
         "podjaworem": {
           "n": "Агросадиба «Pod Jaworem»",
-          "k": "Ночівля · їжа для гостей",
+          "k": "Ночівля",
           "w": "Біля траси 3",
           "rows": [
             [
@@ -1058,12 +1102,23 @@
           ]
         },
         "pn": {
-          "n": "Roadside car park",
+          "n": "Car park by the reservoir",
           "k": "Car park",
-          "w": "Bay on the left of the access road, just before the base station",
+          "w": "Bay on the access road by the reservoir, just before the base station",
           "rows": [
             [
-              "For skiers",
+              "Car park number",
+              "provisional, to be confirmed"
+            ]
+          ]
+        },
+        "pl": {
+          "n": "Roadside car park",
+          "k": "Car park",
+          "w": "Along the access road, below the reservoir",
+          "rows": [
+            [
+              "Place and number",
               "to be confirmed"
             ],
             [
@@ -1140,7 +1195,7 @@
         "karczma": {
           "n": "Karczma Na Polanie inn",
           "k": "Food",
-          "w": "Log houses next to the H0 top station",
+          "w": "Log houses next to the H0 top station, by piste 2A and lift H3",
           "rows": [
             [
               "Address",
@@ -1195,7 +1250,7 @@
         },
         "podjaworem": {
           "n": "“Pod Jaworem” guesthouse",
-          "k": "Rooms · meals for guests",
+          "k": "Rooms",
           "w": "By piste 3",
           "rows": [
             [
@@ -1236,6 +1291,60 @@
       "unsure": "Today’s hours could not be checked. These are the station’s usual hours in season: call or see its site before you go."
     }
   },
+  "wide": 1.12,
+  "row": {
+    "ids": [
+      "kasa",
+      "rent",
+      "bistro",
+      "hotel",
+      "wc",
+      "aid",
+      "pg"
+    ],
+    "fold": [
+      "chatka",
+      "chatka2"
+    ],
+    "at": 0.97,
+    "near": 420,
+    "far": 800,
+    "dy": 60
+  },
+  "far": [
+    "rent",
+    "bistro",
+    "hotel",
+    "wc",
+    "aid",
+    "pg",
+    "pn",
+    "pl",
+    "karczma",
+    "schronisko",
+    "lepiarzowka",
+    "podjaworem",
+    "baru"
+  ],
+  "pText": {
+    "pg": "P1",
+    "pd": "P2",
+    "pn": "P3",
+    "pl": "P4"
+  },
+  "duo": {
+    "schronisko": "hotel",
+    "lepiarzowka": "hotel"
+  },
+  "icons": {
+    "hotel": "<path d=\"M3 5v10.6M3 12.6h14.2v3M17.2 12.6v-1.4a2.6 2.6 0 00-2.6-2.6H9.2v4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"6.1\" cy=\"9.4\" r=\"1.6\" fill=\"#fff\"/>"
+  },
+  "parks": [
+    "pg",
+    "pd",
+    "pn",
+    "pl"
+  ],
   "live": {
     "id": "soszow",
     "home": "https://wislaskiarena.pl/",
@@ -1471,6 +1580,80 @@
         154,
         -571.6
       ]
+    ],
+    "pl": [
+      [
+        189.5,
+        -790
+      ],
+      [
+        186.5,
+        -760
+      ],
+      [
+        184.4,
+        -725
+      ],
+      [
+        184,
+        -676
+      ],
+      [
+        183.5,
+        -640
+      ],
+      [
+        188,
+        -600
+      ],
+      [
+        196,
+        -572
+      ],
+      [
+        204,
+        -548
+      ],
+      [
+        195,
+        -548
+      ],
+      [
+        176,
+        -566
+      ],
+      [
+        171.4,
+        -573.4
+      ],
+      [
+        166.2,
+        -564.2
+      ],
+      [
+        160,
+        -563.6
+      ],
+      [
+        155.6,
+        -567.4
+      ],
+      [
+        154,
+        -571.6
+      ]
     ]
+  },
+  "pisteShort": {
+    "h4": {
+      "pl": "przy H4",
+      "ua": "біля H4",
+      "en": "by H4"
+    },
+    "n": {
+      "pl": "Polanka",
+      "ua": "Поляна",
+      "en": "Meadow"
+    }
   }
 }

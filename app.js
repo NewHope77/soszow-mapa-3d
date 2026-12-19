@@ -219,6 +219,7 @@ const MAP = res['map.json'];
 const STATUS = res['status.json'] || null;
 // the station's own texts, names and links (data/<station>/station.json); without it the Cieńków texts above stay
 const SD = res['station.json'] || null;
+if (SD && SD.icons) for (const k in SD.icons) ICON[k] = { ...ICON[k], s: SD.icons[k] };   // the station's own drawing for a kind of place
 if (SD) {
   for (const l in SD.i18n || {}) if (T[l]) { const { poi, ...rest } = SD.i18n[l]; Object.assign(T[l], rest); if (poi) T[l].poi = poi; }
   if (SD.title) document.title = SD.title;
@@ -237,7 +238,7 @@ function composeLive() {   // what the map shows for this minute of the station'
   s.pub = !!(pg && s.sure && Object.keys(pg.lifts).length);
   if (s.pub && s.open) {
     for (const k in s.lifts) s.lifts[k].open = !!pg.lifts[k];
-    for (const p of MAP.pistes) if (s.pistes[p.id]) s.pistes[p.id].open = p.id in pg.pistes ? pg.pistes[p.id] : p.lift in pg.lifts ? pg.lifts[p.lift] : true;
+    for (const p of MAP.pistes) if (s.pistes[p.id]) s.pistes[p.id].open = p.id in pg.pistes ? pg.pistes[p.id] : p.like in pg.pistes ? pg.pistes[p.like] : p.lift in pg.lifts ? pg.lifts[p.lift] : true;
   }
   STATUS.updated = live.st && live.st.ok ? live.st.at : STATUS.updated;
   const n = live.st && live.st.posts && live.st.posts.news; s.news = n && (Date.parse(now.d) - Date.parse(n.posted)) / 864e5 <= 14 ? n : null;
@@ -969,25 +970,26 @@ const pisteObjs = {}, overlays = [];
 for (const p of MAP.pistes) {
   const grp = new THREE.Group(), c = COL[p.diff];
   const casing = [], main = [];
-  for (const seg of p.segs) {
+  for (const [i, seg] of p.segs.entries()) {   // segDiff: a stretch of the piste in another colour (Soszów 2: the start is red)
+    const q = p.segDiff ? COL[p.segDiff[i]] : c;
     const a = mkLine(seg, '#ffffff', 6, 2.2); a.renderOrder = 3; casing.push(a); grp.add(a);
-    const b = mkLine(seg, c.l, 3.2, 2.2); b.renderOrder = 4; main.push(b); grp.add(b);
+    const b = mkLine(seg, q.l, 3.2, 2.2); b.renderOrder = 4; b.col = q; main.push(b); grp.add(b);
   }
   scene.add(grp); overlays.push(grp); pisteObjs[p.id] = { p, casing, main };
 }
 // beginner mode and today's status change how the map draws pistes and lifts
 let easyOnly = false, showSample = false;
 try { easyOnly = localStorage.getItem('c3d-easy') === '1'; } catch (e) {}
-const isEasy = p => p.diff === 'green' || (p.diff === 'blue' && p.maxGrad <= 30);
+const isEasy = p => p.diff === 'green' || (p.diff === 'blue' && p.maxGrad <= 30 && !p.segDiff);
 const ST = () => STATUS ? (showSample ? STATUS.sample : STATUS.station) : null;
 const pisteShut = p => { const s = ST(); return !!(s && s.open && s.pistes[p.id] && !s.pistes[p.id].open); };
 const liftShut = L => { const s = ST(); return !!(s && s.open && s.lifts[L.ref] && !s.lifts[L.ref].open); };
 const C_DIM = new THREE.Color('#e8edf3'), C_SHUT = new THREE.Color('#98a1ad');
 function stylePistes(sel) {
   for (const { p, casing, main } of Object.values(pisteObjs)) {
-    const on = p.id === sel, shut = pisteShut(p), dim = (sel && !on) || (!sel && easyOnly && !isEasy(p)), c = COL[p.diff];
+    const on = p.id === sel, shut = pisteShut(p), dim = (sel && !on) || (!sel && easyOnly && !isEasy(p));
     casing.forEach(l => { l.material.linewidth = on ? 11 : dim ? 4 : 6; l.material.color.set(dim ? '#e8edf3' : '#ffffff'); l.renderOrder = on ? 6 : 3; });
-    main.forEach(l => { l.material.linewidth = on ? 6.5 : dim ? 2.4 : 3.2; l.material.color.set(shut ? C_SHUT : on ? c.d : c.l); if (dim) l.material.color.lerp(C_DIM, easyOnly && !sel ? 0.7 : 0.45); l.renderOrder = on ? 7 : 4; });
+    main.forEach(l => { l.material.linewidth = on ? 6.5 : dim ? 2.4 : 3.2; l.material.color.set(shut ? C_SHUT : on ? l.col.d : l.col.l); if (dim) l.material.color.lerp(C_DIM, easyOnly && !sel ? 0.7 : 0.45); l.renderOrder = on ? 7 : 4; });
   }
 }
 stylePistes(null);
@@ -1064,6 +1066,7 @@ function buildLift(L, neighbor) {
   }
 }
 MAP.lifts.forEach(L => buildLift(L, false));
+MAP.neighbors.filter(n => n.kind === 'dead').forEach(n => { const l = mkLine(n.pts, '#5d6775', 2.2, 5, 0.75); Object.assign(l.material, { dashed: true, dashSize: 9, gapSize: 7 }); l.renderOrder = 2; scene.add(l); overlays.push(l); });   // a lift that stands idle: faint, no name
 MAP.neighbors.filter(n => n.kind === 'lift').forEach(L => buildLift(L, true));
 MAP.neighbors.filter(n => n.kind === 'piste').forEach(n => { const l = mkLine(n.pts, '#9fbbf2', 2.2, 2.2); scene.add(l); overlays.push(l); });
 {
@@ -1083,6 +1086,57 @@ function styleLifts(sel) {
     o.ma.material.color.set(dim ? '#7d8590' : '#1f242b');
   }
 }
+// ---------------- car parks (map.json "lots"): parked cars in rows, banks of ploughed snow, an outline that lights up with the chosen one ----------------
+const LOTS = (MAP.lots || []).map(q => ({ ...q }));
+if (LOTS.length) {
+  const tape = (line, half, top, closed) => {   // a strip along a line, laid on the snow; top: height of its ridge (0: flat)
+    const pts = [], src = closed ? [...line, line[0]] : line;
+    for (let i = 0; i < src.length - 1; i++) { const a = src[i], b = src[i + 1], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.6)); for (let k = 0; k < n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+    if (!closed) pts.push(src[src.length - 1]);
+    const P = [], I = [], N = pts.length, K = top ? 5 : 2;
+    for (let i = 0; i < N; i++) {
+      const a = pts[closed ? (i + N - 1) % N : Math.max(0, i - 1)], b = pts[closed ? (i + 1) % N : Math.min(N - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l;
+      const end = closed ? 1 : Math.min(1, Math.min(i, N - 1 - i) / 2), wob = 0.8 + 0.22 * Math.sin(i * 1.7) + 0.16 * Math.sin(i * 0.63 + 1);
+      for (let k = 0; k < K; k++) {
+        const c = top ? [-1, -0.5, 0, 0.5, 1][k] : k * 2 - 1, x = pts[i][0] + nx * c * half, z = pts[i][1] + nz * c * half;
+        P.push(x, hCore(x, z) + (top ? [-0.25, 0.75, 1, 0.75, -0.25][k] * top * wob * end : 0.22), z);
+      }
+    }
+    for (let i = 0; i < (closed ? N : N - 1); i++) for (let k = 0; k < K - 1; k++) { const q = i * K + k, w = ((i + 1) % N) * K + k; I.push(q, w, q + 1, q + 1, w, w + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+  };
+  const snow = new THREE.MeshLambertMaterial({ color: '#f1f5fb', side: THREE.DoubleSide });
+  const dash = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+  for (const L of LOTS) {
+    for (const b of L.banks || []) scene.add(new THREE.Mesh(tape(b, 1.15, 0.62), snow));
+    L.mat = new THREE.MeshBasicMaterial({ color: L.col || ICON.parking.c, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    L.line = new THREE.Mesh(tape(L.poly, 0.3, 0, true), L.mat); L.line.renderOrder = 2; scene.add(L.line);
+    for (let i = 1; i < (L.walk || []).length; i++) {   // the footway across the lot: white dashes
+      const a = L.walk[i - 1], b = L.walk[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), at = d => [a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l];
+      for (let d = 0.6; d + 1.8 < l; d += 3) { const m = new THREE.Mesh(tape([at(d), at(d + 1.8)], 0.26, 0), dash); m.renderOrder = 2; scene.add(m); }
+    }
+  }
+  // one car, nose towards +z: lower body, cabin with windows, wheels; the paint comes from the instance colour
+  const pos = [], col = [], face = (c, ...q) => { for (const i of q.length === 4 ? [0, 1, 2, 0, 2, 3] : [0, 1, 2]) { pos.push(...q[i]); col.push(c, c, c); } };
+  const ring = (c, A, B) => { for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; face(c[i] ?? c[0], A[i], A[j], B[j], B[i]); } };
+  const rect = (w, z0, z1, y0, y1 = y0) => [[-w, y0, z0], [w, y0, z0], [w, y1, z1], [-w, y1, z1]];   // counter-clockwise from behind left
+  const b0 = rect(0.86, -2.15, 2.15, 0.26), b1 = rect(0.9, -2.2, 2.2, 0.62, 0.6), b2 = rect(0.82, -2.1, 1.95, 0.98, 0.84), c0 = rect(0.8, -1.95, 0.95, 0.98, 0.93), c1 = rect(0.64, -1.5, 0.2, 1.46, 1.47);
+  ring([0.55], b0, b1); ring([0.95], b1, b2); face(1, b2[0], b2[1], b2[2], b2[3]); ring([0.1], c0, c1); face(1, c1[0], c1[1], c1[2], c1[3]);
+  for (const sx of [-1, 1]) for (const z of [-1.35, 1.35]) { const x = sx * 0.91; face(0.06, [x, 0, z - 0.32], [x, 0, z + 0.32], [x, 0.6, z + 0.26], [x, 0.6, z - 0.26]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
+  const all = LOTS.flatMap(L => L.cars), cars = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), all.length);
+  const sg = new THREE.PlaneGeometry(2.5, 5).rotateX(-Math.PI / 2), under = new THREE.InstancedMesh(sg, new THREE.MeshBasicMaterial({ color: '#33435c', transparent: true, opacity: 0.42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), all.length);
+  const PAINT = [[0.24, '#eef1f5'], [0.44, '#bcc4ce'], [0.6, '#7b8592'], [0.75, '#3b424d'], [0.87, '#3763a8'], [0.96, '#c0343a'], [1.01, '#5d7f69']];
+  const q = new THREE.Quaternion(), tilt = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), n = new THREE.Vector3(), M = new THREE.Matrix4(), at = new THREE.Vector3(), sc = new THREE.Vector3(), cc = new THREE.Color();
+  all.forEach(([x, z, deg, paint, size], i) => {
+    n.set(hCore(x - 2, z) - hCore(x + 2, z), 4, hCore(x, z - 2) - hCore(x, z + 2)).normalize();
+    q.setFromAxisAngle(up, deg * Math.PI / 180).premultiply(tilt.setFromUnitVectors(up, n)); at.set(x, hCore(x, z) + 0.12, z); sc.set(0.98 + size * 0.06, 0.96 + size * 0.24, 0.94 + size * 0.14);
+    cars.setMatrixAt(i, M.compose(at, q, sc)); cars.setColorAt(i, cc.set(PAINT.find(p => paint < p[0])[1]));
+    at.y += 0.04; under.setMatrixAt(i, M.compose(at, q, sc.set(1, 1, 1)));
+  });
+  under.renderOrder = 2; scene.add(under, cars);
+}
+const styleLots = id => { for (const L of LOTS) L.mat.opacity = L.id === id ? 1 : 0.6; };
 // carrier geometry: chair (grip, hanger, seat, back, foot bar) and platter (pole + disc)
 function mergeBoxes(parts) {
   const cg = new THREE.BufferGeometry(), gs = parts.map(g => g.toNonIndexed()), cnt = gs.reduce((a, g) => a + g.attributes.position.count, 0), cp = new Float32Array(cnt * 3), cn = new Float32Array(cnt * 3);
@@ -1128,20 +1182,34 @@ const labBox = $('#labels');
 function addLabel(cls, html, v, data, maxD = 6000) { const e = document.createElement('div'); e.className = 'lb ' + cls; e.innerHTML = html; labBox.appendChild(e); const L = { e, v, data, maxD, vis: true, x: 0, y: 0 }; labels.push(L); return L; }
 function badgeStyle(e, diff) { e.style.background = COL[diff].d; e.style.color = '#fff'; }
 for (const p of MAP.pistes) {
-  const r = p.ride[Math.floor(p.ride.length * (p.nursery ? 0.5 : p.id === '4' ? 0.3 : 0.42))];
-  const L = addLabel('pn', p.ref, new THREE.Vector3(r[0], r[1] + 6, r[2]), { piste: p.id }, p.nursery ? 2200 : 6000); badgeStyle(L.e, p.diff);
+  const at = p.lab || [p.ride[Math.floor(p.ride.length * (p.nursery ? 0.5 : p.id === '4' ? 0.3 : 0.42))]];   // lab: the station's own places for the number, one or more
+  for (const r of at) { const L = addLabel('pn', p.ref, new THREE.Vector3(r[0], r[1] + 6, r[2]), { piste: p.id }, p.nursery ? 2200 : 6000); badgeStyle(L.e, r[3] || p.diff); }
 }
 for (const lp of liftPick) addLabel('lf', lp.L.ref, lp.mid.clone().add(new THREE.Vector3(0, 4, 0)), { lift: lp.L.ref }, lp.L.kind === 'chair' ? 6000 : 2600);
 for (const l of MAP.labels) { const L = addLabel(l.kind === 'station' ? 'st' : 'poi', '', new THREE.Vector3(l.p[0], l.p[1] + 40, l.p[2])); L.e.textContent = l.t; }
 const POI_KIND = { ticket: 'ticket', parking: 'parking', rental: 'rental', wc: 'wc', food: 'food', hotel: 'hotel', camera: 'camera', change: 'change', aid: 'aid', toilet: 'toilet' };
 // a place still being built (SD.wip: ids): grey icon in an amber-and-black tape frame with a traffic cone on its corner
 const WIP = new Set((SD && SD.wip) || []);
-const poiIcon = p => icon(POI_KIND[p.kind]) + (WIP.has(p.id) ? '<em><svg viewBox="0 0 20 20"><path d="M8.6 2.5h2.8l4 13H4.6z" fill="#ff7a1a"/><path d="M7.5 6.3h5l1 3.2h-7z" fill="#fff"/><path d="M3 15.3h14v2.4H3z" fill="#d9540b"/></svg></em>' : '');
+// a short note on the corner of a place's icon (SD.tag: { id: [text, background, colour] }), e.g. the price of a car park
+const TAG = (SD && SD.tag) || {};
+const PTX = (SD && SD.pText) || {}, DUO = (SD && SD.duo) || {};   // pText: { id: 'P1' } in place of the icon; duo: { id: kind }, a second icon beside the first (food and beds in one house)
+const poiIcon = p => (PTX[p.id] ? `<b class="ptx">${PTX[p.id]}</b>` : icon(POI_KIND[p.kind])) + (TAG[p.id] ? `<em class="ptag" style="background:${TAG[p.id][1]};color:${TAG[p.id][2]}">${TAG[p.id][0]}</em>` : '') + (WIP.has(p.id) ? '<em><svg viewBox="0 0 20 20"><path d="M8.6 2.5h2.8l4 13H4.6z" fill="#ff7a1a"/><path d="M7.5 6.3h5l1 3.2h-7z" fill="#fff"/><path d="M3 15.3h14v2.4H3z" fill="#d9540b"/></svg></em>' : '');
 const poiBadge = (p, tag, cls) => WIP.has(p.id) ? `<${tag} class="${cls ? cls + ' ' : ''}wip">${poiIcon(p)}</${tag}>` : `<${tag}${cls ? ` class="${cls}"` : ''} style="background:${ICON[POI_KIND[p.kind]].c}">${poiIcon(p)}</${tag}>`;
+if (SD && (SD.pText || SD.duo || SD.row)) {
+  const st = document.createElement('style');
+  st.textContent = '#list{grid-auto-rows:max-content}.ptx{font:800 12.5px/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:-.02em}.lb.pm.duo{margin-left:-28px}.lb.pm .two{display:flex}.lb.pm .two i:first-child{border-radius:9px 0 0 9px}.lb.pm .two i:last-child{border-radius:0 9px 9px 0}.lb.pm .two i:last-child{box-shadow:2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,0 3px 10px rgba(0,0,0,.28)}'
+    + '.lb.pm.inrow::after{visibility:hidden}#rowl{position:absolute;left:0;top:0;height:2px;background:#fff;border-radius:1px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}#rowl::before{content:"";position:absolute;bottom:0;left:var(--x);height:var(--h);width:2px;margin-left:-1px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}';
+  document.head.appendChild(st);
+}
 if (WIP.size) {
   const st = document.createElement('style');
   st.textContent = '.wip{position:relative;border:3.5px solid transparent;background:linear-gradient(#66717f,#66717f) padding-box,repeating-linear-gradient(-45deg,#ffc21a 0 4px,#1d2127 4px 8px) border-box}'
     + '.wip>svg{opacity:.9;max-width:100%;max-height:100%}.wip em{position:absolute;right:-9px;top:-9px;width:17px;height:17px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}.lb.pm i.wip em svg,.wip em svg{width:13px;height:13px}.ibadge.wip em{right:auto;left:-9px}';
+  document.head.appendChild(st);
+}
+if (Object.keys(TAG).length) {
+  const st = document.createElement('style');
+  st.textContent = '#list{grid-auto-rows:max-content}.lb.pm i:has(>.ptag),.ibadge:has(>.ptag),#pbadge:has(>.ptag){position:relative;overflow:visible}.ptag{position:absolute;right:-9px;top:-9px;height:16px;min-width:16px;padding:0 4px;border-radius:8px;display:grid;place-items:center;font:800 10px/1 Inter,system-ui,sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}.ibadge .ptag{right:auto;left:-5px;top:-9px}';
   document.head.appendChild(st);
 }
 const poiText = id => t('poi')[id === 'pd2' ? 'pd' : id];
@@ -1160,17 +1228,31 @@ if (!SD || SD.id === 'cienkow') { // the station's café and its four live camer
   if (kids.length) add('cam4', 'camera', at(kids.reduce((a, q) => a + q[0], 0) / kids.length + 10, kids.reduce((a, q) => a + q[2], 0) / kids.length));
 }
 for (const p of POIS) {
-  const far = ['kasa', 'pd', 'topfood'].includes(p.id);
-  const L = addLabel('pm', poiBadge(p, 'i'), p.v.clone().add(new THREE.Vector3(0, 3, 0)), { poi: p.id }, far ? 3600 : 1500);
+  const far = ['kasa', 'pd', 'topfood'].includes(p.id) || (SD && SD.far && SD.far.includes(p.id));
+  const L = addLabel(DUO[p.id] ? 'pm duo' : 'pm', DUO[p.id] ? `<span class="two">${poiBadge(p, 'i')}${poiBadge({ id: '', kind: DUO[p.id] }, 'i')}</span>` : poiBadge(p, 'i'), p.v.clone().add(new THREE.Vector3(0, 3, 0)), { poi: p.id }, far ? 3600 : 1500);
   p.label = L; L.pin = true;
 }
 const PINS = SD && SD.spread ? POIS.map(p => p.label) : null;
+// SD.row: from afar the service points of the base stand in one line below it ({ ids, fold: places left out of that line, at: where along the line the base is, 0–1, near, far: metres to the camera between which the line dissolves into single pins })
+const ROW = PINS && SD.row ? (() => {
+  const pick = a => (a || []).map(id => POIS.find(p => p.id === id)).filter(Boolean).map(p => p.label), e = document.createElement('div'); e.id = 'rowl'; labBox.prepend(e);
+  const on = pick(SD.row.ids), c = on.reduce((a, L) => a.add(L.v), new THREE.Vector3()).divideScalar(on.length || 1); return { on, fold: pick(SD.row.fold), c, e, k: 0 };
+})() : null;
+function rowPins() {   // before the pins are spread: pulls the base's pins into the line
+  const d = camera.position.distanceTo(ROW.c), q = THREE.MathUtils.clamp((d - SD.row.near) / (SD.row.far - SD.row.near), 0, 1), k = ROW.k = q * q * (3 - 2 * q);
+  for (const L of ROW.fold) L.fold = k > 0.35;
+  const on = k > 0 && !selPoi ? ROW.on.filter(L => L.vis) : [], n = on.length; for (const L of ROW.on) L.e.classList.toggle('inrow', L.inrow = n > 1 && k > 0.6);
+  ROW.e.style.display = n > 1 && k > 0.95 ? '' : 'none'; if (n < 2) return;
+  const W = 34, by = Math.max(...on.map(L => L.py)), bx = on.reduce((a, L) => a + L.px, 0) / n, x0 = THREE.MathUtils.clamp(bx - (n - 1) * W * (SD.row.at ?? 0.5), 22, Math.max(22, innerWidth - 22 - (n - 1) * W)), y0 = by + (SD.row.dy || 62);
+  on.forEach((L, i) => { L.px += (x0 + i * W - L.px) * k; L.py += (y0 - L.py) * k; });
+  ROW.e.style.width = `${(n - 1) * W + 28}px`; ROW.e.style.transform = `translate(${(x0 - 14).toFixed(1)}px,${(y0 - 42).toFixed(1)}px)`; ROW.e.style.setProperty('--x', `${(bx - x0 + 14).toFixed(1)}px`); ROW.e.style.setProperty('--h', `${Math.max(0, y0 - 42 - by).toFixed(1)}px`);
+}
 const vtmp = new THREE.Vector3();
 function placeLabels() {
   const w = innerWidth, h = innerHeight, hide = mode !== 'map';
   for (const L of labels) {
     vtmp.copy(L.v).project(camera);
-    const vis = !hide && !L.off && vtmp.z < 1 && vtmp.z > -1 && Math.abs(vtmp.x) < 1.1 && Math.abs(vtmp.y) < 1.1 && camera.position.distanceTo(L.v) < L.maxD;
+    const vis = !hide && !L.off && !L.fold && vtmp.z < 1 && vtmp.z > -1 && Math.abs(vtmp.x) < 1.1 && Math.abs(vtmp.y) < 1.1 && camera.position.distanceTo(L.v) < L.maxD;
     if (vis !== L.vis) { L.e.style.display = vis ? '' : 'none'; L.vis = vis; }
     if (vis) {
       const x = (vtmp.x + 1) / 2 * w, y = (1 - vtmp.y) / 2 * h;
@@ -1178,6 +1260,7 @@ function placeLabels() {
       if (Math.abs(x - L.x) > 0.3 || Math.abs(y - L.y) > 0.3) { L.x = x; L.y = y; L.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
     }
   }
+  if (ROW) rowPins();
   if (PINS) spreadPins();
 }
 // Stations with service points a few metres apart (SD.spread): pins that would cover each other step aside on the screen, so every one can be read and tapped
@@ -1190,9 +1273,10 @@ function spreadPins() {
       const a = on[i], b = on[j]; let dx = b.px + b.ox - a.px - a.ox, dy = b.py + b.oy - a.py - a.oy; const d = Math.hypot(dx, dy);
       if (d >= GAP) continue;
       if (d < 0.5) { dx = 1; dy = 0; } else { dx /= d; dy /= d; }
-      const q = (GAP - d) / 2; a.ox -= dx * q; a.oy -= dy * q; b.ox += dx * q; b.oy += dy * q; hit = true;
+      const q = GAP - d, ka = a.inrow ? 0 : b.inrow ? 1 : 0.5, kb = a.inrow && b.inrow ? 0 : 1 - ka; if (!ka && !kb) continue;   // the line at the base stands still
+      a.ox -= dx * q * ka; a.oy -= dy * q * ka; b.ox += dx * q * kb; b.oy += dy * q * kb; hit = true;
     }
-    for (const a of on) for (const f of fix) {
+    for (const a of on) if (!a.inrow) for (const f of fix) {
       const dx = a.px + a.ox - f.x, dy = a.py + a.oy - 20 - f.y, d = Math.hypot(dx, dy); if (d >= 28 || d < 0.5) continue;
       a.ox += dx / d * (28 - d); a.oy += dy / d * (28 - d); hit = true;
     }
@@ -1210,10 +1294,19 @@ const HOME = (() => {
   const hm = (SD && SD.home) || {}, tg = (innerHeight > innerWidth * 1.1 && hm.tgtP) || hm.tgt || [60, 40];   // the station's overview: target [x, z], camera direction, distance [wide, portrait]
   const tgt = new THREE.Vector3(tg[0], 0, tg[1]); tgt.y = hCore(tgt.x, tgt.z) + 40;
   const portrait = innerHeight > innerWidth * 1.1, dist = portrait ? (hm.dist || [1750, 2500])[1] : (hm.dist || [1750, 2500])[0];
-  const dir = new THREE.Vector3(...(hm.dir || [0.3, 0.92, -0.9])).normalize();
+  const dir = new THREE.Vector3(...((portrait && hm.dirP) || hm.dir || [0.3, 0.92, -0.9])).normalize();
   return { pos: tgt.clone().add(dir.multiplyScalar(dist)), tgt };
 })();
 camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt); controls.update();
+// SD.wide: from afar the picture is stretched a little sideways, the way a printed piste map gives the slopes more room; close up the true proportions return (distances and lengths never change)
+const WIDE = (SD && SD.wide) || 0;
+function stepWide(dt) {
+  if (!WIDE) return false;
+  const q = mode === 'map' ? THREE.MathUtils.clamp((camera.position.distanceTo(controls.target) - 600) / 700, 0, 1) : 0, a = innerWidth / innerHeight / (1 + (WIDE - 1) * q * q * (3 - 2 * q));
+  if (Math.abs(a - camera.aspect) < 1e-4) return false;
+  camera.aspect += (a - camera.aspect) * Math.min(1, dt * 8); if (Math.abs(a - camera.aspect) < 1e-3) camera.aspect = a;
+  camera.updateProjectionMatrix(); return true;
+}
 let fly = null;
 function flyTo(pos, tgt, dur = 1.2, done) {
   fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: tgt.clone(), d: RM ? 0.01 : dur, s: 0, done };
@@ -1360,7 +1453,7 @@ function stepOffset(dt) {
   return true;
 }
 function openSheet(sel) { $(sel).classList.add('on'); if (innerWidth < 760) $('#panel').classList.add('min'); requestAnimationFrame(() => viewOffset($(sel).offsetHeight)); hint(false); }
-function clearSel() { clearRoute(); selected = null; selLift = null; selPoi = null; stylePistes(null); styleLifts(null); markLabels(); }
+function clearSel() { clearRoute(); selected = null; selLift = null; selPoi = null; styleLots(null); stylePistes(null); styleLifts(null); markLabels(); }
 function select(id, fly = true) {
   clearSel(); selected = id; stylePistes(id); closeSheets(); markLabels(); setHash(id ? 'trasa-' + id : '');
   if (!id) { renderList(); $('#panel').classList.remove('min'); applyOffset(); return; }
@@ -1375,7 +1468,7 @@ function showLift(L, fly = true) {
   if (fly) { const a = L.pts[0], b = L.pts[L.pts.length - 1]; frameBox(L.pts, new THREE.Vector3(a[0] - b[0], 0, a[2] - b[2]).normalize(), 140); }
 }
 function showPoi(p, fly = true) {
-  clearSel(); closeSheets(); selPoi = p.id; tab = 'svc'; renderList(); setHash(POI_HASH[p.id] || '');
+  clearSel(); closeSheets(); selPoi = p.id; styleLots(p.id); tab = 'svc'; renderList(); setHash(POI_HASH[p.id] || '');
   fillPoi(p); openSheet('#psheet');
   if (fly) {
     const d = camera.position.clone().sub(controls.target).setY(0); if (d.lengthSq() < 1) d.set(0, 0, -1); d.normalize();
@@ -1585,8 +1678,8 @@ function showRoute(p, from) {
   const b = $('#rbadge'); b.textContent = p.ref; badgeStyle(b, p.diff);
   $('#rkind').textContent = `${t('howT')} ${p.ref}`;
   $('#rtime').textContent = `≈ ${m1 + m2 + m3 + (glide > 40 ? 1 : 0)} min`; $('#rwhere').textContent = t('total');
-  const pk = id => `<i class="ibadge" style="background:${ICON.parking.c}">${icon('parking')}</i>`;
-  const parks = ['pg', 'pd'].filter(id => POIS.some(q => q.id === id));
+  const pk = id => `<i class="ibadge" style="background:${ICON.parking.c}">${PTX[id] ? `<b class="ptx">${PTX[id]}</b>` : icon('parking')}</i>`;
+  const parks = ((SD && SD.parks) || ['pg', 'pd']).filter(id => POIS.some(q => q.id === id));
   $('#rfrom').style.display = parks.length > 1 ? '' : 'none';
   $('#rfrom').innerHTML = `<span class="cap">${t('fromQ')}</span>` + parks.map(id => `<button data-from="${id}" aria-pressed="${id === park.id}">${pk(id)}${poiText(id).n}</button>`).join('');
   const li = (ic, h, s) => `<li>${ic}<span><b>${h}</b><small>${s}</small></span></li>`;
@@ -1842,7 +1935,7 @@ function startRide(p, fromXZ) {
   if (fromXZ) { let bd = 1e9; route.forEach((v, i) => { const d = Math.hypot(v.x - fromXZ.x, v.z - fromXZ.z); if (d < bd && !flag[i]) { bd = d; s0 = i + 3; } }); }
   s0 = Math.min(route.length - 20, s0);
   ride = { p, route, flag, dist, s: s0, s0, v: 8, run: false, paused: false, q: new THREE.Quaternion(), roll: 0, yaw: null };
-  setupMini(route, COL[p.diff].d, p.ref, COL[p.diff].d, pName(p));
+  setupMini(route, COL[p.diff].d, p.ref, COL[p.diff].d, (SD && SD.pisteShort && SD.pisteShort[p.id] && SD.pisteShort[p.id][lang]) || pName(p));
   $('#hspdl').textContent = t('speed');
   const startPos = pointAt(s0, new THREE.Vector3()).add(new THREE.Vector3(0, 1.7, 0));
   beginRide(startPos, pointAt(s0 + 24, new THREE.Vector3()).add(new THREE.Vector3(0, 0.8, 0)));
@@ -2107,6 +2200,7 @@ function frame(now) {
   if (snow.visible) { SNOWU.uT.value += dt; SNOWU.uCam.value.copy(camera.position); SNOWU.uC.value.copy(mode === 'ride' ? camera.position : controls.target); SNOWU.uDpr.value = renderer.getPixelRatio(); moved = true; }
   if (mode === 'ride' && ride) moved = stepRide(dt) || moved;
   moved = stepOffset(dt) || moved;
+  moved = stepWide(dt) || moved;
   const active = moved || dirty;
   // one quiet frame a second keeps the graphics chip awake, so the first touch after a pause does not stall
   if (!moved && !dirty && now - lastDraw > 1000) dirty = true;

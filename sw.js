@@ -1,7 +1,7 @@
 // Offline copy of the map for the station's own site: terrain and libraries come from the cache,
 // the page, its code, the list of places and houses (map.json), texts and today's status are fetched fresh when there is a signal.
 // build/dist.py adds a fingerprint of the terrain and libraries to this name, so a build with new data replaces the old copy.
-const C = 'soszow-c3d-v6-afa627a9';
+const C = 'soszow-c3d-v6-fda85582';
 const CORE = ['./', 'index.html', 'app.js', 'live.js', 'lib/three.module.min.js', 'lib/three.core.js', 'lib/addons/OrbitControls.js', 'lib/addons/Line2.js',
   'lib/addons/LineGeometry.js', 'lib/addons/LineMaterial.js', 'lib/addons/LineSegments2.js', 'lib/addons/LineSegmentsGeometry.js',
   'data/map.json', 'data/core_h.png', 'data/outer_h.png', 'data/trees.png', 'data/core_albedo.webp', 'data/core_normal.webp',
